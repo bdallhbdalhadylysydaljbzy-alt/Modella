@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: modella-studio
+    runtime: node
+    plan: free
+    buildCommand: npm install --no-audit --no-fund && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: APP_PASSWORD
+        generateValue: true
+      - key: DATA_DIR
+        value: ./data
+      - key: UPLOAD_DIR
+        value: ./uploads
