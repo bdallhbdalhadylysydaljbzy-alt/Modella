@@ -5,4 +5,4 @@ dist-server
 .env
 data
 uploads
-*.zip
+
